@@ -12,6 +12,9 @@
 - [UC-07 – Add New Bank](#uc-07--add-new-bank)
 - [UC-08 – Change Password](#uc-08--change-password)
 - [UC-09 – Delete Account](#uc-09--delete-account)
+- [UC-10 – Transfer money between banks](#uc-10--transfer-money-between-banks)
+
+
 
 ---
 
@@ -1022,9 +1025,126 @@ L'utente può eliminare definitivamente il proprio account e tutti i dati ad ess
 <br></br>
  
 ---
- 
 ---
  
 <br></br>
 <br></br>
- <p align="center"><sub>Licenza <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.it">CC BY-NC-SA 4.0</a></sub></p>
+
+![lateral_menu](./img/lateral%20menu.png)\
+*Menu laterale*
+
+# UC-10 – Transfer money between banks
+
+## Informazioni Generali
+
+| Campo | Valore |
+|--------|---------|
+| **ID** | UC-10 |
+| **Nome** | Transfer money between banks |
+| **Attore Primario** | User Logged |
+| **Attori Secondari** | Database |
+| **Priorità** | Alta |
+| **Livello** | User Goal |
+| **Trigger** | L'utente preme **Transfer** nel menu. |
+
+---
+
+<br></br>
+
+## Descrizione
+
+L'utente trasferisce una somma da un conto a un altro.
+
+---
+
+<br></br>
+
+## Precondizioni
+
+- L'applicazione è in esecuzione.
+- L'utente è autenticato.
+- L'utente possiede almeno due conti.
+- Almeno uno dei conti ha un saldo maggiore di 0.
+
+---
+
+<br></br>
+
+## Postcondizioni
+
+### Successo
+
+- Nel conto di partenza viene creata una spesa negativa pari alla somma scelta.
+- Nel conto di arrivo viene creata una spesa positiva pari alla somma scelta.
+
+### Fallimento
+
+- I conti restano invariati.
+
+---
+
+<br></br>
+
+## Flusso Principale
+
+| Passo | Azione |
+|--------|---------|
+| 1 | L'utente apre il menu. |
+| 2 | Preme **Transfer**. |
+| 3 | Il sistema mostra un form da compilare. |
+| 4 | L'utente sceglie il conto di partenza. |
+| 5 | Il sistema aggiorna il campo del conto di arrivo, escludendo il conto selezionato. |
+| 6 | L'utente sceglie il conto di arrivo. |
+| 7 | L'utente inserisce la somma da trasferire. |
+| 8 | Il sistema verifica che la somma sia disponibile nel conto di partenza. |
+| 9 | Il sistema crea una spesa negativa sul conto di partenza. |
+| 10 | Il sistema crea una spesa positiva sul conto di arrivo. |
+
+![form for move](./img/from%20tarnsf.png)\
+*Form per trasferire i soldi tra conti*
+
+---
+
+<br></br>
+
+## Flussi Alternativi
+
+### A1 - Somma non disponibile nel conto di partenza
+
+| Passo | Azione |
+|--------|---------|
+| 8.1 | La somma inserita è superiore al saldo del conto di partenza. |
+| 8.2 | Il sistema mostra un messaggio di errore. |
+| 8.3 | Il sistema imposta la somma al saldo totale del conto di partenza. |
+| 8.4 | L'utente può riprovare. |
+
+---
+
+<br></br>
+
+## Eccezioni
+
+- Database non raggiungibile.
+- Server non disponibile.
+- Timeout della richiesta.
+
+---
+
+<br></br>
+
+## Requisiti soddisfatti
+
+- RF-01 Integrità dei dati.
+
+<br></br>
+<br></br>
+
+---
+
+---
+
+<br></br>
+<br></br>
+
+
+<p align="center"><sub>Licenza <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.it">CC BY-NC-SA 4.0</a></sub></p>
